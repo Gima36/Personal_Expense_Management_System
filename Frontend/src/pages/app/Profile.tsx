@@ -184,6 +184,7 @@ export default function Profile() {
           <TextInput id="email" type="email" label="Email" icon={<Mail size={18} />} value={form.email} onChange={set('email')} error={errors.email} autoComplete="email" />
           <TextInput id="phone" type="tel" label="Phone number" icon={<Phone size={18} />} placeholder="+94771234567" value={form.phone} onChange={set('phone')} error={errors.phone} hint="Used to send password codes by SMS." autoComplete="tel" />
 
+          {user.role !== 'admin' && (
           <div className="field-group">
             <label htmlFor="currency">Currency</label>
             <div className="input-wrap">
@@ -194,10 +195,11 @@ export default function Profile() {
               </select>
             </div>
           </div>
+          )}
 
           <div className="field-group span-2">
             <label htmlFor="bio">About you</label>
-            <textarea id="bio" className="textarea" maxLength={200} placeholder="A short note, e.g. your money goals for this year" value={form.bio} onChange={set('bio')} />
+            <textarea id="bio" className="textarea" maxLength={200} placeholder={user.role === 'admin' ? 'A short note about yourself' : 'A short note, e.g. your money goals for this year'} value={form.bio} onChange={set('bio')} />
             <p className="field-hint">{form.bio.length}/200</p>
           </div>
         </div>

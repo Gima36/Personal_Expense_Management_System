@@ -158,6 +158,9 @@ function Preferences() {
     { key: 'emailNotifications', label: 'Security emails', text: 'Also email me when my password is changed or reset.' },
   ];
 
+  // Budget, bill, goal and weekly-summary alerts are about personal finances, which admins don't track.
+  const shown = user.role === 'admin' ? items.filter((i) => i.key === 'emailNotifications') : items;
+
   async function toggle(key: keyof User['preferences']) {
     if (!user) return;
     const prev = user;
@@ -187,7 +190,7 @@ function Preferences() {
       <div className="card__body">
         {error && <Alert tone="error">{error}</Alert>}
         <ul className="toggles">
-          {items.map((it) => (
+          {shown.map((it) => (
             <li key={it.key}>
               <div>
                 <strong>{it.label}</strong>

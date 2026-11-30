@@ -6,7 +6,7 @@ import Logo from '../components/Logo';
 import Avatar from '../components/Avatar';
 import Modal from '../components/Modal';
 import { useAuth } from '../context/AuthContext';
-import { adminGroup, allNavItems, navGroups } from './navigation';
+import { accountGroup, adminGroup, allNavItems, navGroups } from './navigation';
 import './Dashboard.css';
 
 const COLLAPSE_KEY = 'moneymate_sidebar_collapsed';
@@ -54,14 +54,14 @@ export default function DashboardLayout() {
     <div className={`app ${collapsed ? 'app--collapsed' : ''} ${mobileOpen ? 'app--drawer' : ''}`}>
       <aside className="sidebar" aria-label="Sidebar">
         <div className="sidebar__head">
-          <Logo light to="/dashboard" compact={collapsed} />
+          <Logo light to={user.role === 'admin' ? '/admin' : '/dashboard'} compact={collapsed} />
           <button className="sidebar__close" onClick={() => setMobileOpen(false)} aria-label="Close menu">
             <X size={22} />
           </button>
         </div>
 
         <nav className="sidebar__nav">
-          {(user.role === 'admin' ? [adminGroup, ...navGroups] : navGroups).map((group) => (
+          {(user.role === 'admin' ? [adminGroup, accountGroup] : navGroups).map((group) => (
             <div className="sidebar__group" key={group.title}>
               <p className="sidebar__title">{group.title}</p>
               <ul>

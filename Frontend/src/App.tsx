@@ -1,6 +1,6 @@
 import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom';
 import { AuthProvider } from './context/AuthContext';
-import { AdminRoute, ProtectedRoute, PublicOnlyRoute } from './components/RouteGuards';
+import { AdminRoute, ProtectedRoute, PublicOnlyRoute, UserOnlyRoute } from './components/RouteGuards';
 import Home from './pages/Home/Home';
 import Login from './pages/auth/Login';
 import Register from './pages/auth/Register';
@@ -35,14 +35,16 @@ export default function App() {
 
           <Route element={<ProtectedRoute />}>
             <Route element={<DashboardLayout />}>
-              <Route path="/dashboard" element={<DashboardHome />} />
-              <Route path="/transactions" element={<TransactionsView key="all" />} />
-              <Route path="/income" element={<TransactionsView key="income" lockedType="income" />} />
-              <Route path="/budgets" element={<BudgetsPage />} />
-              <Route path="/savings-goals" element={<SavingsGoalsPage />} />
-              <Route path="/regular-payments" element={<RegularPaymentsPage />} />
-              <Route path="/reports" element={<ReportsPage />} />
-              <Route path="/expenses" element={<TransactionsView key="expense" lockedType="expense" />} />
+              <Route element={<UserOnlyRoute />}>
+                <Route path="/dashboard" element={<DashboardHome />} />
+                <Route path="/transactions" element={<TransactionsView key="all" />} />
+                <Route path="/income" element={<TransactionsView key="income" lockedType="income" />} />
+                <Route path="/budgets" element={<BudgetsPage />} />
+                <Route path="/savings-goals" element={<SavingsGoalsPage />} />
+                <Route path="/regular-payments" element={<RegularPaymentsPage />} />
+                <Route path="/reports" element={<ReportsPage />} />
+                <Route path="/expenses" element={<TransactionsView key="expense" lockedType="expense" />} />
+              </Route>
               <Route path="/notifications" element={<NotificationsPage />} />
               <Route path="/profile" element={<Profile />} />
               <Route path="/settings" element={<Settings />} />

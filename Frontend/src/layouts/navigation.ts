@@ -69,5 +69,8 @@ export const adminGroup: NavGroup = {
   ],
 };
 
+/** Personal account items (notifications, profile, settings) — shared by users and admins. */
+export const accountGroup = navGroups.find((g) => g.title === 'Account')!;
+
 // Longest paths first so "/admin/users" wins over "/admin" when matching the page title.
 export const allNavItems = [...adminGroup.items, ...navGroups.flatMap((g) => g.items)].sort((a, b) => b.to.length - a.to.length);

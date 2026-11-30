@@ -25,6 +25,13 @@ export function AdminRoute() {
   return <Outlet />;
 }
 
+/** Personal-finance pages: administrators manage the system instead, so they go to /admin. */
+export function UserOnlyRoute() {
+  const { user } = useAuth();
+  if (user?.role === 'admin') return <Navigate to="/admin" replace />;
+  return <Outlet />;
+}
+
 /** Login / register pages: logged-in users go straight to their home page. */
 export function PublicOnlyRoute() {
   const { user, loading } = useAuth();
