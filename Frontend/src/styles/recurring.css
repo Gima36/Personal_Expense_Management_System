@@ -1,0 +1,182 @@
+/* =========================================================
+   Regular payments — bills are money out, so red leads here
+   Status always pairs colour with an icon + words.
+   ========================================================= */
+.rpage { display: grid; gap: 18px; max-width: 1180px; }
+.btn--sm { padding: 7px 12px; font-size: 0.85rem; }
+
+/* summary */
+.rsummary {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr;
+  gap: 24px;
+  padding: 24px;
+  border-radius: 22px;
+  color: #fff;
+  background: linear-gradient(135deg, var(--red-600), #6b0a1c 70%, var(--blue-950));
+  position: relative;
+  overflow: hidden;
+}
+.rsummary::after {
+  content: '';
+  position: absolute;
+  right: -80px; bottom: -120px;
+  width: 300px; height: 300px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(47, 107, 255, 0.45), transparent 70%);
+  pointer-events: none;
+}
+.rsummary__main { display: grid; gap: 4px; position: relative; z-index: 1; }
+.rsummary__main > span { font-weight: 600; font-size: 0.9rem; color: rgba(255, 255, 255, 0.8); }
+.rsummary__main strong { font-family: var(--font-display); font-size: 2.4rem; line-height: 1.15; font-variant-numeric: tabular-nums; }
+.rsummary__main strong em { font-style: normal; font-size: 1rem; font-weight: 600; opacity: 0.8; }
+.rsummary__main small { color: rgba(255, 255, 255, 0.78); }
+.rsummary__facts { display: grid; gap: 10px; align-content: center; position: relative; z-index: 1; }
+.rsummary__facts div { display: flex; align-items: center; gap: 10px; padding: 11px 14px; border-radius: 12px; background: rgba(255, 255, 255, 0.1); font-size: 0.92rem; }
+.rsummary__facts div.is-alert { background: #fff; color: var(--red-700); font-weight: 600; }
+.rsummary__facts b { font-family: var(--font-display); font-variant-numeric: tabular-nums; }
+
+/* layout: list + 30-day calendar */
+.rlayout { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 18px; align-items: start; }
+.rlayout__main { display: grid; gap: 18px; min-width: 0; }
+.rpanel { padding: 18px 20px 8px; }
+.rpanel--attention { border-color: var(--red-100); box-shadow: 0 0 0 3px var(--red-50); }
+
+.rlist { list-style: none; margin: 0; padding: 0; }
+.rrow { display: flex; align-items: center; gap: 14px; padding: 14px 0; }
+.rrow + .rrow { border-top: 1px solid var(--line); }
+.rrow__icon {
+  display: grid;
+  place-items: center;
+  width: 44px; height: 44px;
+  border-radius: 13px;
+  flex-shrink: 0;
+  background: var(--red-100);
+  color: var(--red-600);
+}
+.rrow--paused .rrow__icon, .rrow--ended .rrow__icon { background: var(--bg); color: var(--ink-faint); border: 1px solid var(--line); }
+.rrow--paused .rrow__main strong, .rrow--ended .rrow__main strong { color: var(--ink-soft); }
+.rrow__main { flex: 1; min-width: 0; display: grid; gap: 3px; }
+.rrow__title { display: flex; align-items: center; gap: 8px; min-width: 0; }
+.rrow__title strong { font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.rrow__main > small { color: var(--ink-faint); font-size: 0.82rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.rrow__due { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-top: 2px; }
+.rrow__date { font-size: 0.8rem; color: var(--ink-soft); }
+.rrow__amount { display: grid; text-align: right; line-height: 1.25; }
+.rrow__amount b { font-family: var(--font-display); font-size: 1.1rem; color: var(--red-600); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.rrow--paused .rrow__amount b, .rrow--ended .rrow__amount b { color: var(--ink-soft); }
+.rrow__amount small { color: var(--ink-faint); font-size: 0.78rem; }
+.rrow__actions { display: flex; align-items: center; gap: 2px; }
+.rrow__actions .btn { margin-right: 4px; }
+.rrow__actions .icon-action:disabled { opacity: 0.4; cursor: not-allowed; }
+
+.rauto {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  font-size: 0.7rem;
+  font-weight: 800;
+  padding: 1px 7px;
+  border-radius: 99px;
+  background: var(--blue-50);
+  color: var(--blue-700);
+  flex-shrink: 0;
+}
+
+/* status pills */
+.rstatus {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 0.76rem;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 99px;
+  white-space: nowrap;
+}
+.rstatus--overdue { background: var(--red-500); color: #fff; }
+.rstatus--due_today { background: var(--red-100); color: var(--red-700); }
+.rstatus--due_soon { background: var(--amber-50); color: var(--amber-700); }
+.rstatus--upcoming { background: var(--blue-50); color: var(--blue-700); }
+.rstatus--paused, .rstatus--ended { background: var(--bg); color: var(--ink-soft); border: 1px solid var(--line); }
+
+/* 30-day calendar */
+.rcal { position: sticky; top: 92px; padding: 18px 20px; }
+.rcal__list { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; max-height: 460px; overflow-y: auto; }
+.rcal__list li { display: flex; align-items: center; gap: 12px; padding: 8px 0; }
+.rcal__list li + li { border-top: 1px dashed var(--line); }
+.rcal__date {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  padding: 4px 0;
+  border-radius: 10px;
+  background: var(--bg);
+  line-height: 1.05;
+  flex-shrink: 0;
+}
+.rcal__date b { font-family: var(--font-display); font-size: 1.1rem; }
+.rcal__date small { font-size: 0.68rem; font-weight: 700; color: var(--ink-faint); text-transform: uppercase; }
+.rcal__name { flex: 1; min-width: 0; display: flex; align-items: center; gap: 6px; font-size: 0.88rem; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.rcal__name > svg:first-child { color: var(--ink-faint); flex-shrink: 0; }
+.rcal__auto { color: var(--blue-500); flex-shrink: 0; }
+.rcal__amt { font-variant-numeric: tabular-nums; font-size: 0.88rem; white-space: nowrap; }
+
+/* form bits */
+.seg--full { display: flex; width: 100%; }
+.seg--full button { flex: 1; }
+.seg--full button.on { background: var(--red-500); color: #fff; }
+.auto-toggle {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px;
+  border-radius: 14px;
+  border: 1.5px solid var(--line);
+  background: #fff;
+  cursor: pointer;
+}
+.auto-toggle:has(input:checked) { border-color: var(--blue-300); background: var(--blue-50); }
+.auto-toggle__icon { display: grid; place-items: center; width: 38px; height: 38px; border-radius: 11px; background: var(--blue-100); color: var(--blue-600); flex-shrink: 0; }
+.auto-toggle__text { flex: 1; display: grid; line-height: 1.35; }
+.auto-toggle__text small { color: var(--ink-soft); font-size: 0.82rem; }
+
+/* recurring marker on transaction rows */
+.tx-row__rec { display: inline-flex; vertical-align: -2px; margin-left: 6px; color: var(--ink-faint); }
+
+/* dashboard panel */
+.dupcoming { list-style: none; margin: 0; padding: 0; display: grid; }
+.dupcoming li { display: flex; align-items: center; gap: 10px; padding: 9px 0; font-size: 0.88rem; }
+.dupcoming li + li { border-top: 1px solid var(--line); }
+.dupcoming__name { flex: 1; min-width: 0; display: grid; line-height: 1.3; }
+.dupcoming__name strong { font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.dupcoming b { font-variant-numeric: tabular-nums; color: var(--red-600); white-space: nowrap; }
+.dash-alert {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 16px;
+  border-radius: 14px;
+  background: var(--red-50);
+  border: 1px solid var(--red-100);
+  color: var(--red-700);
+  font-weight: 600;
+}
+.dash-alert a { margin-left: auto; color: var(--red-700); text-decoration: underline; white-space: nowrap; }
+
+@media (max-width: 1000px) {
+  .rlayout { grid-template-columns: 1fr; }
+  .rcal { position: static; }
+}
+@media (max-width: 760px) {
+  .rsummary { grid-template-columns: 1fr; }
+}
+@media (max-width: 640px) {
+  /* icon | details | amount on one line, actions on the next */
+  .rrow { display: grid; grid-template-columns: 44px minmax(0, 1fr) auto; align-items: start; column-gap: 12px; row-gap: 10px; }
+  .rrow__actions { grid-column: 2 / -1; justify-content: flex-end; }
+  .rrow__actions .btn { margin-right: auto; }
+}
+
+/* dashboard: the goals panel shares its row with "Upcoming payments" on wide screens */
+@media (min-width: 1201px) { .panel--wide { grid-column: span 2; } }

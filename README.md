@@ -1,0 +1,57 @@
+# MoneyMate
+
+A personal expense management system for tracking income, expenses, budgets, savings goals and regular payments, with reports and notifications.
+
+- **Backend:** Node.js, Express, MongoDB (Mongoose)
+- **Frontend:** React, TypeScript, Vite
+
+## Features
+
+- Sign up, log in, forgotten-password and change-password codes by email or SMS
+- Profile editing, profile picture upload, account deletion
+- Dashboard with balance, monthly income vs expenses, budgets, upcoming bills and goals
+- Transactions, Income and Expenses with categories, filters, search and CSV export
+- Monthly budgets per category, with warnings near or over the limit
+- Savings goals with deposits, withdrawals and history
+- Regular payments (bills and subscriptions), optionally added to expenses automatically
+- Reports & analytics with period comparison, insights and print / save as PDF
+- In-app notifications for budgets, bills, goals, security and a weekly summary
+
+## Getting started
+
+You need [Node.js](https://nodejs.org/) 20 or newer and [MongoDB](https://www.mongodb.com/try/download/community) running locally.
+
+```bash
+# 1. Install dependencies
+npm --prefix Backend install
+npm --prefix Frontend install
+
+# 2. Create the backend settings file, then fill in JWT_SECRET (any long random string)
+cp Backend/.env.example Backend/.env
+
+# 3. Start the API (http://localhost:5000) and the app (http://localhost:5173)
+npm --prefix Backend run dev
+npm --prefix Frontend run dev
+```
+
+### Email and SMS codes
+
+Without email/SMS settings, verification codes are shown on screen and printed in the backend console (development only). To send real codes, fill in `Backend/.env`:
+
+- **Gmail:** `SMTP_USER` and `SMTP_PASS` (a Gmail App Password)
+- **SMS (Twilio):** `TWILIO_ACCOUNT_SID`, `TWILIO_AUTH_TOKEN`, `TWILIO_FROM_NUMBER`
+
+## Project layout
+
+```
+Backend/
+  src/models/        Mongoose schemas (User, Transaction, Budget, SavingsGoal, RecurringPayment, Notification…)
+  src/controllers/   Route handlers
+  src/routes/        Express routers (/api/auth, /api/users, /api/transactions, /api/budgets, …)
+  src/utils/         Shared helpers (codes, notifications, recurring payments, budget status)
+Frontend/
+  src/pages/         Home page, auth pages and the app pages
+  src/components/    Shared UI (forms, charts, modals, notifications)
+  src/api/           Typed API calls
+  src/styles/        Stylesheets
+```

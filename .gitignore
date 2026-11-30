@@ -1,0 +1,25 @@
+# Dependencies
+node_modules/
+
+# Build output
+dist/
+
+# Secrets — never commit these (Backend/.env.example shows the settings to fill in)
+.env
+.env.*
+!.env.example
+
+# User uploads (profile pictures)
+Backend/uploads/*
+!Backend/uploads/.gitkeep
+
+# Logs and editor / OS clutter
+*.log
+npm-debug.log*
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Personal Claude Code settings
+.claude/settings.local.json

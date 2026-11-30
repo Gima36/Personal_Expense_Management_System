@@ -1,0 +1,137 @@
+/* =========================================================
+   Reports & analytics
+   ========================================================= */
+.rep { display: grid; gap: 18px; max-width: 1180px; }
+.rep__print-head, .rep__print-only { display: none; }
+.rep__body { display: grid; gap: 18px; transition: opacity 0.2s; }
+.rep__body.is-loading { opacity: 0.55; }
+
+.rep__filters { gap: 12px; }
+.seg--wrap { flex-wrap: wrap; }
+.seg--wrap button.on { background: var(--blue-600); color: #fff; }
+.seg--sm button { padding: 5px 10px; font-size: 0.8rem; }
+.rep__dates { display: flex; flex-wrap: wrap; gap: 12px; padding: 0; }
+
+/* KPI tiles */
+.kpis { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+.kpi {
+  display: grid;
+  gap: 4px;
+  padding: 18px;
+  border-radius: 18px;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-top: 4px solid var(--line);
+}
+.kpi--income { border-top-color: var(--blue-500); }
+.kpi--expense { border-top-color: var(--red-500); }
+.kpi--net { border-top-color: var(--blue-800); }
+.kpi--rate { border-top-color: transparent; border-image: var(--grad) 1; border-image-slice: 1 0 0 0; }
+.kpi__top { display: flex; justify-content: space-between; align-items: center; font-size: 0.86rem; font-weight: 600; color: var(--ink-soft); }
+.kpi--income .kpi__top svg { color: var(--blue-600); }
+.kpi--expense .kpi__top svg { color: var(--red-500); }
+.kpi--net .kpi__top svg, .kpi--rate .kpi__top svg { color: var(--ink-faint); }
+.kpi strong { font-family: var(--font-display); font-size: 1.6rem; font-variant-numeric: tabular-nums; line-height: 1.2; }
+.kpi--income strong { color: var(--blue-700); }
+.kpi--expense strong { color: var(--red-600); }
+.kpi strong.is-neg { color: var(--red-600); }
+.kpi__change { display: inline-flex; align-items: center; gap: 4px; font-size: 0.8rem; color: var(--ink-faint); }
+.kpi__change.is-good { color: #067647; }
+.kpi__change.is-bad { color: var(--red-600); }
+
+/* layout */
+.rep__grid { display: grid; grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr); gap: 18px; }
+.rep__grid--even { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.rep__note { font-size: 0.8rem; color: var(--ink-faint); margin: -6px 0 12px; }
+.rep__bulb { color: var(--amber-500); }
+
+/* chart tooltip sits beside the hovered bars, never on top of them */
+.mchart__tip--after { transform: translateX(18px); }
+.mchart__tip--before { transform: translateX(calc(-100% - 18px)); }
+
+/* insights */
+.insights { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.insights li {
+  position: relative;
+  padding: 10px 12px 10px 30px;
+  border-radius: 12px;
+  background: var(--bg);
+  font-size: 0.9rem;
+  line-height: 1.45;
+}
+.insights li::before {
+  content: '';
+  position: absolute;
+  left: 13px; top: 17px;
+  width: 7px; height: 7px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--red-500), var(--blue-500));
+}
+.rep__facts { display: grid; gap: 6px; margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--line); font-size: 0.84rem; color: var(--ink-soft); }
+.rep__facts span { display: inline-flex; align-items: center; gap: 8px; }
+.rep__facts svg { color: var(--ink-faint); flex-shrink: 0; }
+
+/* category table with change column */
+.rcats__row { display: flex; align-items: center; gap: 10px; }
+.rcats__row .cbars__track { flex: 1; }
+.rcats__delta { min-width: 48px; text-align: right; font-size: 0.78rem; font-weight: 700; font-variant-numeric: tabular-nums; }
+.rcats__delta.is-good { color: #067647; }
+.rcats__delta.is-bad { color: var(--red-600); }
+.rcats__delta.is-new { color: var(--ink-faint); }
+
+/* weekday bars (single series, labelled on the busiest day only) */
+.wbars { display: grid; grid-template-columns: repeat(7, 1fr); gap: 8px; height: 220px; align-items: end; }
+.wbars__col { display: grid; grid-template-rows: 18px 1fr 20px; height: 100%; justify-items: center; gap: 4px; }
+.wbars__val { font-size: 0.72rem; font-weight: 700; color: var(--ink); white-space: nowrap; }
+.wbars__track { position: relative; width: 100%; max-width: 34px; height: 100%; display: flex; align-items: flex-end; border-bottom: 1px solid #d6dbe8; }
+.wbars__track span { display: block; width: 100%; border-radius: 4px 4px 0 0; background: var(--red-300); transition: height 0.5s ease; }
+.wbars__col.is-max .wbars__track span { background: var(--red-500); }
+.wbars__day { font-size: 0.78rem; color: var(--ink-faint); font-weight: 600; }
+.wbars__col.is-max .wbars__day { color: var(--ink); }
+
+@media (max-width: 1100px) {
+  .kpis { grid-template-columns: repeat(2, 1fr); }
+  .rep__grid, .rep__grid--even { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 640px) {
+  .kpi strong { font-size: 1.3rem; }
+  .seg--wrap { width: 100%; }
+  .seg--wrap button { flex: 1 1 auto; }
+  .wbars { height: 180px; gap: 4px; }
+  .rep__actions .btn { flex: 1; justify-content: center; }
+}
+
+/* =========================================================
+   Print / Save as PDF
+   ========================================================= */
+@media print {
+  @page { margin: 14mm; }
+  * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  body { background: #fff; }
+  .sidebar, .topbar, .app__scrim, .toast, .rep__actions, .rep__filters, .seg--sm, .panel__link, .alert { display: none !important; }
+  .app, .app--collapsed { display: block; }
+  .app__content { padding: 0; }
+  .rep { max-width: none; gap: 12px; }
+  .rep__print-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 12px;
+    padding-bottom: 8px;
+    border-bottom: 3px solid var(--blue-600);
+    font-size: 0.85rem;
+    color: var(--ink-soft);
+  }
+  .rep__print-head strong { font-family: var(--font-display); font-size: 1.2rem; color: var(--ink); }
+  .rep__print-only { display: block; margin-top: 18px; }
+  .rep__print-only h4, h4.rep__print-label { margin-bottom: 10px; }
+  h4.rep__print-label { margin-top: 0; }
+  .rep__head p { font-size: 0.85rem; }
+  .kpis { grid-template-columns: repeat(4, 1fr); }
+  .rep__grid, .rep__grid--even { grid-template-columns: 1fr 1fr; }
+  .rep__flow, .rep__insights { grid-column: 1 / -1; }
+  .insights { grid-template-columns: 1fr 1fr; }
+  .panel, .kpi { break-inside: avoid; box-shadow: none; }
+  .mchart__tip, .mchart__hoverband { display: none; }
+  .tx-row:hover { background: none; }
+}
