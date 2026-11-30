@@ -9,7 +9,8 @@ export type NotificationType =
   | 'payment_auto'
   | 'goal_reached'
   | 'security'
-  | 'weekly_summary';
+  | 'weekly_summary'
+  | 'announcement';
 
 export interface AppNotification {
   id: string;

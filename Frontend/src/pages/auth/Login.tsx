@@ -28,8 +28,10 @@ export default function Login() {
     }
     setBusy(true);
     try {
-      await login(identifier.trim(), password);
-      navigate(state?.from && state.from !== '/login' ? state.from : '/dashboard', { replace: true });
+      const u = await login(identifier.trim(), password);
+      const home = u.role === 'admin' ? '/admin' : '/dashboard';
+      const from = state?.from && state.from !== '/login' && (u.role === 'admin' || !state.from.startsWith('/admin')) ? state.from : null;
+      navigate(from ?? home, { replace: true });
     } catch (err) {
       setError(errorMessage(err));
     } finally {

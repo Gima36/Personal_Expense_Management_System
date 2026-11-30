@@ -8,6 +8,7 @@ import {
   Trophy,
   ShieldCheck,
   BarChart3,
+  Megaphone,
   type LucideIcon,
 } from 'lucide-react';
 import type { AppNotification, NotificationType } from '../../api/notifications';
@@ -22,6 +23,7 @@ export const TYPE_META: Record<NotificationType, { icon: LucideIcon; tone: strin
   goal_reached: { icon: Trophy, tone: 'grad', label: 'Savings goal' },
   security: { icon: ShieldCheck, tone: 'blue', label: 'Security' },
   weekly_summary: { icon: BarChart3, tone: 'blue', label: 'Weekly summary' },
+  announcement: { icon: Megaphone, tone: 'grad', label: 'Announcement' },
 };
 
 /** "Just now", "5 min ago", "3 h ago", "Yesterday", "Tue, Nov 24". */

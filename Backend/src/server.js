@@ -10,6 +10,7 @@ import goalRoutes from './routes/goalRoutes.js';
 import recurringRoutes from './routes/recurringRoutes.js';
 import reportRoutes from './routes/reportRoutes.js';
 import notificationRoutes from './routes/notificationRoutes.js';
+import adminRoutes from './routes/adminRoutes.js';
 import { AVATAR_DIR, UPLOADS_DIR } from './middleware/upload.js';
 import { notFound, errorHandler } from './middleware/error.js';
 import { emailConfigured, smsConfigured } from './utils/sendCode.js';
@@ -38,6 +39,7 @@ app.use('/api/goals', goalRoutes);
 app.use('/api/recurring', recurringRoutes);
 app.use('/api/reports', reportRoutes);
 app.use('/api/notifications', notificationRoutes);
+app.use('/api/admin', adminRoutes);
 
 app.use(notFound);
 app.use(errorHandler);

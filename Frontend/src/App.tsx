@@ -1,6 +1,6 @@
 import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom';
 import { AuthProvider } from './context/AuthContext';
-import { ProtectedRoute, PublicOnlyRoute } from './components/RouteGuards';
+import { AdminRoute, ProtectedRoute, PublicOnlyRoute } from './components/RouteGuards';
 import Home from './pages/Home/Home';
 import Login from './pages/auth/Login';
 import Register from './pages/auth/Register';
@@ -13,6 +13,10 @@ import SavingsGoalsPage from './pages/app/goals/SavingsGoalsPage';
 import RegularPaymentsPage from './pages/app/recurring/RegularPaymentsPage';
 import ReportsPage from './pages/app/reports/ReportsPage';
 import NotificationsPage from './pages/app/notifications/NotificationsPage';
+import AdminOverview from './pages/admin/AdminOverview';
+import AdminUsers from './pages/admin/AdminUsers';
+import AdminAnnouncements from './pages/admin/AdminAnnouncements';
+import AdminActivity from './pages/admin/AdminActivity';
 import Profile from './pages/app/Profile';
 import Settings from './pages/app/Settings';
 
@@ -42,6 +46,12 @@ export default function App() {
               <Route path="/notifications" element={<NotificationsPage />} />
               <Route path="/profile" element={<Profile />} />
               <Route path="/settings" element={<Settings />} />
+              <Route element={<AdminRoute />}>
+                <Route path="/admin" element={<AdminOverview />} />
+                <Route path="/admin/users" element={<AdminUsers />} />
+                <Route path="/admin/announcements" element={<AdminAnnouncements />} />
+                <Route path="/admin/activity" element={<AdminActivity />} />
+              </Route>
             </Route>
           </Route>
 

@@ -10,6 +10,7 @@ import './styles/goals.css';
 import './styles/recurring.css';
 import './styles/reports.css';
 import './styles/notifications.css';
+import './styles/admin.css';
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>

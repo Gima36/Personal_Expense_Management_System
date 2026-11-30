@@ -18,10 +18,17 @@ export function ProtectedRoute() {
   return <Outlet />;
 }
 
-/** Login / register pages: logged-in users go straight to the dashboard. */
+/** Administrators only; everyone else is sent to their dashboard. Use inside ProtectedRoute. */
+export function AdminRoute() {
+  const { user } = useAuth();
+  if (user?.role !== 'admin') return <Navigate to="/dashboard" replace />;
+  return <Outlet />;
+}
+
+/** Login / register pages: logged-in users go straight to their home page. */
 export function PublicOnlyRoute() {
   const { user, loading } = useAuth();
   if (loading) return <FullPageLoader />;
-  if (user) return <Navigate to="/dashboard" replace />;
+  if (user) return <Navigate to={user.role === 'admin' ? '/admin' : '/dashboard'} replace />;
   return <Outlet />;
 }

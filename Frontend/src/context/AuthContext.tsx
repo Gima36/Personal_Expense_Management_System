@@ -12,7 +12,7 @@ interface RegisterInput {
 interface AuthContextValue {
   user: User | null;
   loading: boolean;
-  login: (identifier: string, password: string) => Promise<void>;
+  login: (identifier: string, password: string) => Promise<User>;
   register: (input: RegisterInput) => Promise<void>;
   logout: () => void;
   setUser: (u: User) => void;
@@ -51,6 +51,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     });
     tokenStore.set(r.token);
     setUser(r.user);
+    return r.user;
   }, []);
 
   const register = useCallback(async (input: RegisterInput) => {

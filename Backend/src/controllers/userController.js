@@ -2,13 +2,8 @@ import fs from 'node:fs/promises';
 import path from 'node:path';
 import User from '../models/User.js';
 import VerificationCode from '../models/VerificationCode.js';
-import Transaction from '../models/Transaction.js';
-import Budget from '../models/Budget.js';
-import SavingsGoal from '../models/SavingsGoal.js';
-import GoalContribution from '../models/GoalContribution.js';
-import RecurringPayment from '../models/RecurringPayment.js';
-import Notification from '../models/Notification.js';
 import { notifySecurity } from '../utils/notify.js';
+import { deleteUserAndData } from '../utils/deleteUser.js';
 import { signToken } from '../middleware/auth.js';
 import { AVATAR_DIR } from '../middleware/upload.js';
 import AppError, { asyncHandler } from '../utils/AppError.js';
@@ -108,14 +103,9 @@ export const deleteMe = asyncHandler(async (req, res) => {
   if (!(await user.comparePassword(req.body.password || ''))) {
     throw new AppError('Password is incorrect. Your account was not deleted.', 400, { password: 'Incorrect password' });
   }
-  await removeAvatarFile(user.avatar);
-  await VerificationCode.deleteMany({ user: user._id });
-  await Transaction.deleteMany({ user: user._id });
-  await Budget.deleteMany({ user: user._id });
-  await GoalContribution.deleteMany({ user: user._id });
-  await SavingsGoal.deleteMany({ user: user._id });
-  await RecurringPayment.deleteMany({ user: user._id });
-  await Notification.deleteMany({ user: user._id });
-  await user.deleteOne();
+  if (user.role === 'admin' && (await User.countDocuments({ role: 'admin' })) <= 1) {
+    throw new AppError("You're the only administrator. Make someone else an admin before deleting your account.", 400);
+  }
+  await deleteUserAndData(user);
   res.json({ message: 'Your account has been deleted.' });
 });

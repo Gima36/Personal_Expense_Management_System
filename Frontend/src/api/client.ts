@@ -16,6 +16,8 @@ export interface User {
   };
   createdAt: string;
   lastLoginAt?: string;
+  role: 'user' | 'admin';
+  status: 'active' | 'suspended';
 }
 
 export interface CodeResponse {
@@ -88,7 +90,8 @@ export async function api<T>(path: string, options: { method?: string; body?: un
 
   if (!res.ok) {
     const d = (data ?? {}) as { message?: string; fields?: Record<string, string> };
-    if (res.status === 401 && token && !path.startsWith('/auth/')) onUnauthorized?.();
+    const suspended = res.status === 403 && d.fields?.code === 'SUSPENDED';
+    if ((res.status === 401 || suspended) && token && !path.startsWith('/auth/')) onUnauthorized?.();
     throw new ApiError(
       d.message || (res.status >= 500 ? 'The server is not responding. Is the backend running?' : 'Request failed.'),
       res.status,

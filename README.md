@@ -16,6 +16,7 @@ A personal expense management system for tracking income, expenses, budgets, sav
 - Regular payments (bills and subscriptions), optionally added to expenses automatically
 - Reports & analytics with period comparison, insights and print / save as PDF
 - In-app notifications for budgets, bills, goals, security and a weekly summary
+- Admin role: user management, suspensions, announcements and an activity log
 
 ## Getting started
 
@@ -33,6 +34,18 @@ cp Backend/.env.example Backend/.env
 npm --prefix Backend run dev
 npm --prefix Frontend run dev
 ```
+
+### Administrator account
+
+There are two roles: **user** (everyone who signs up) and **admin**. Admins get an *Administration* section with a system overview, user management (edit, suspend/reactivate, make/remove admin, log out everywhere, send a reset code, delete), announcements to all users and an activity log of every admin action. Admins see account details and totals only — never a user's individual transactions.
+
+To create the first admin (or promote an existing account), set `ADMIN_EMAIL` and `ADMIN_PASSWORD` in `Backend/.env`, then run:
+
+```bash
+npm --prefix Backend run create-admin
+```
+
+Wrap the password in double quotes if it contains `#`, and remove `ADMIN_PASSWORD` from `.env` afterwards. An existing account keeps its password unless you add `-- --reset-password`.
 
 ### Email and SMS codes
 

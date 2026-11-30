@@ -1,0 +1,155 @@
+/* =========================================================
+   Administration area
+   ========================================================= */
+.apage { display: grid; gap: 18px; max-width: 1180px; }
+.apage--narrow { max-width: 860px; }
+
+/* badges (always icon/word + colour) */
+.abadge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 9px;
+  border-radius: 99px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+.abadge--admin { background: linear-gradient(120deg, var(--red-500), var(--blue-600)); color: #fff; }
+.abadge--user { background: var(--bg); color: var(--ink-soft); border: 1px solid var(--line); }
+.abadge--active { background: #ecfdf3; color: #067647; }
+.abadge--suspended { background: var(--red-50); color: var(--red-700); }
+
+/* KPI tiles */
+.akpis { display: grid; grid-template-columns: repeat(5, 1fr); gap: 14px; }
+.akpi {
+  display: grid;
+  gap: 2px;
+  padding: 16px 18px;
+  border-radius: 18px;
+  background: #fff;
+  border: 1px solid var(--line);
+}
+.akpi > svg { margin-bottom: 6px; }
+.akpi strong { font-family: var(--font-display); font-size: 1.9rem; line-height: 1.1; font-variant-numeric: tabular-nums; }
+.akpi span { font-size: 0.84rem; color: var(--ink-soft); font-weight: 600; }
+.akpi--blue > svg { color: var(--blue-600); }
+.akpi--green > svg { color: #067647; }
+.akpi--red > svg { color: var(--red-500); }
+.akpi--grad > svg { color: #8b2fc9; }
+.akpi--dark { background: linear-gradient(140deg, var(--blue-900), var(--blue-700)); color: #fff; border: 0; }
+.akpi--dark span { color: rgba(255, 255, 255, 0.75); }
+
+/* sign-up bars (single series, every bar labelled — only six) */
+.sbars { display: grid; grid-template-columns: repeat(6, 1fr); gap: 10px; height: 220px; align-items: end; }
+.sbars__col { display: grid; grid-template-rows: 20px 1fr 20px; height: 100%; justify-items: center; gap: 4px; }
+.sbars__val { font-size: 0.8rem; font-weight: 700; font-variant-numeric: tabular-nums; }
+.sbars__track { width: 100%; max-width: 44px; height: 100%; display: flex; align-items: flex-end; border-bottom: 1px solid #d6dbe8; }
+.sbars__track span { display: block; width: 100%; min-height: 2px; border-radius: 4px 4px 0 0; background: var(--blue-500); transition: height 0.5s ease; }
+.sbars__label { font-size: 0.78rem; color: var(--ink-faint); font-weight: 600; }
+
+.ausage { list-style: none; margin: 0 0 12px; padding: 0; display: grid; }
+.ausage li { display: flex; align-items: center; gap: 12px; padding: 12px 0; font-size: 0.92rem; }
+.ausage li + li { border-top: 1px solid var(--line); }
+.ausage svg { color: var(--blue-600); flex-shrink: 0; }
+.ausage span { flex: 1; color: var(--ink-soft); }
+.ausage b { font-family: var(--font-display); font-size: 1.15rem; font-variant-numeric: tabular-nums; }
+
+/* newest users */
+.anew { list-style: none; margin: 0; padding: 0; display: grid; }
+.anew a { display: flex; align-items: center; gap: 12px; padding: 10px 6px; border-radius: 12px; color: inherit; }
+.anew a:hover { background: var(--bg); }
+.anew li + li { border-top: 1px solid var(--line); }
+.anew__name { flex: 1; min-width: 0; display: grid; line-height: 1.3; }
+.anew__name strong, .anew__name small { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.anew__name small { color: var(--ink-faint); font-size: 0.8rem; }
+.anew__meta { display: grid; justify-items: end; gap: 3px; }
+.anew__meta small { font-size: 0.75rem; color: var(--ink-faint); }
+
+/* activity log lines */
+.aloglist { list-style: none; margin: 0; padding: 0; display: grid; }
+.alog { display: flex; gap: 12px; padding: 11px 2px; }
+.alog + .alog { border-top: 1px solid var(--line); }
+.alog__icon { display: grid; place-items: center; width: 32px; height: 32px; border-radius: 10px; flex-shrink: 0; }
+.alog--blue .alog__icon { background: var(--blue-100); color: var(--blue-600); }
+.alog--red .alog__icon { background: var(--red-100); color: var(--red-600); }
+.alog--amber .alog__icon { background: var(--amber-100); color: var(--amber-700); }
+.alog--green .alog__icon { background: #dcfce7; color: #067647; }
+.alog--grad .alog__icon { background: linear-gradient(135deg, var(--red-500), var(--blue-600)); color: #fff; }
+.alog__text { display: grid; gap: 2px; font-size: 0.9rem; line-height: 1.4; min-width: 0; }
+.alog__text b { font-weight: 600; word-break: break-word; }
+.alog__text small { font-size: 0.76rem; color: var(--ink-faint); }
+.alog__text .alog__details { color: var(--ink-soft); font-size: 0.82rem; }
+
+/* users table */
+.autable { padding: 0; overflow: hidden; transition: opacity 0.2s; }
+.autable.is-loading { opacity: 0.55; }
+.autable table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+.autable th {
+  text-align: left;
+  font-size: 0.74rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ink-faint);
+  padding: 12px 14px;
+  background: #fbfcff;
+  border-bottom: 1px solid var(--line);
+}
+.autable td { padding: 10px 14px; border-bottom: 1px solid var(--line); white-space: nowrap; color: var(--ink-soft); }
+.autable tbody tr { cursor: pointer; transition: background 0.15s; }
+.autable tbody tr:hover { background: var(--bg); }
+.autable tbody tr:last-child td { border-bottom: 0; }
+.autable tr.is-suspended td { background: var(--red-50); }
+.autable__num { text-align: right; font-variant-numeric: tabular-nums; }
+.autable__user { display: flex; align-items: center; gap: 10px; border: 0; background: none; padding: 0; text-align: left; font: inherit; color: inherit; min-width: 0; }
+.autable__user span { display: grid; line-height: 1.3; min-width: 0; }
+.autable__user strong { color: var(--ink); font-weight: 600; }
+.autable__user em { font-style: normal; color: var(--ink-faint); font-weight: 500; }
+.autable__user small { color: var(--ink-faint); font-size: 0.8rem; }
+.autable__go { color: var(--ink-faint); width: 30px; }
+
+/* user panel */
+.upanel { display: grid; gap: 16px; }
+.upanel__head { display: flex; align-items: center; gap: 16px; }
+.upanel__head h3 { font-size: 1.25rem; }
+.upanel__head p { color: var(--ink-soft); font-size: 0.9rem; word-break: break-word; }
+.upanel__you { color: var(--ink-faint); font-weight: 500; font-size: 0.95rem; }
+.upanel__badges { display: flex; gap: 6px; margin-top: 6px; }
+.upanel__facts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 0; }
+.upanel__facts div { padding: 10px 12px; border-radius: 12px; background: var(--bg); }
+.upanel__facts dt { font-size: 0.75rem; color: var(--ink-faint); font-weight: 700; }
+.upanel__facts dd { margin: 2px 0 0; font-weight: 700; font-variant-numeric: tabular-nums; }
+.upanel__actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.upanel__actions .btn { padding: 8px 14px; font-size: 0.86rem; }
+.upanel__warn { color: var(--red-700); border-color: var(--red-100); }
+.upanel__warn:hover { background: var(--red-50); border-color: var(--red-300); }
+.upanel__history h4 { margin-bottom: 4px; font-size: 0.95rem; }
+
+/* announcements */
+.annlist { list-style: none; margin: 0; padding: 0; display: grid; }
+.annlist li { display: grid; gap: 4px; padding: 14px 0; }
+.annlist li + li { border-top: 1px solid var(--line); }
+.annlist p { color: var(--ink-soft); font-size: 0.9rem; }
+.annlist small { display: inline-flex; align-items: center; gap: 5px; color: var(--ink-faint); font-size: 0.78rem; }
+.annpreview { display: flex; gap: 12px; padding: 14px; border-radius: 14px; background: var(--blue-50); border: 1px solid var(--blue-100); }
+.annpreview .nitem__icon { background: linear-gradient(135deg, var(--red-500), var(--blue-600)); color: #fff; }
+.annpreview p { color: var(--ink-soft); font-size: 0.9rem; white-space: pre-wrap; }
+
+@media (max-width: 1100px) {
+  .akpis { grid-template-columns: repeat(3, 1fr); }
+  .akpi--dark { grid-column: span 1; }
+}
+@media (max-width: 760px) {
+  .akpis { grid-template-columns: repeat(2, 1fr); }
+  .upanel__facts { grid-template-columns: repeat(2, 1fr); }
+  /* table turns into cards */
+  .autable thead { display: none; }
+  .autable table, .autable tbody, .autable tr, .autable td { display: block; }
+  .autable tr { padding: 12px 14px; border-bottom: 1px solid var(--line); }
+  .autable td { border: 0; padding: 3px 0; white-space: normal; display: flex; justify-content: space-between; gap: 10px; }
+  .autable td[data-label]::before { content: attr(data-label); color: var(--ink-faint); font-size: 0.8rem; font-weight: 600; }
+  .autable td:first-child { padding-bottom: 8px; }
+  .autable__num { text-align: left; }
+  .autable__go { display: none !important; }
+}

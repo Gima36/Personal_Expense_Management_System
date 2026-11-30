@@ -34,6 +34,12 @@ const userSchema = new mongoose.Schema(
     // Bumped on every password change so older login tokens stop working.
     tokenVersion: { type: Number, default: 0 },
     lastLoginAt: { type: Date },
+    // 'admin' can manage the system and other users. Never settable through the public API.
+    role: { type: String, enum: ['user', 'admin'], default: 'user', index: true },
+    // Suspended users can't log in and their sessions stop working.
+    status: { type: String, enum: ['active', 'suspended'], default: 'active', index: true },
+    suspendedAt: { type: Date, default: null },
+    suspendedReason: { type: String, trim: true, maxlength: 200, default: '' },
   },
   { timestamps: true },
 );
@@ -68,6 +74,8 @@ userSchema.methods.toPublic = function toPublic() {
     preferences: this.preferences,
     createdAt: this.createdAt,
     lastLoginAt: this.lastLoginAt,
+    role: this.role ?? 'user',
+    status: this.status ?? 'active',
   };
 };
 

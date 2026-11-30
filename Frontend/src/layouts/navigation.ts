@@ -10,6 +10,10 @@ import {
   Bell,
   UserCircle,
   Settings,
+  ShieldCheck,
+  Users,
+  Megaphone,
+  ScrollText,
   type LucideIcon,
 } from 'lucide-react';
 
@@ -54,4 +58,16 @@ export const navGroups: NavGroup[] = [
   },
 ];
 
-export const allNavItems = navGroups.flatMap((g) => g.items);
+/** Shown at the top of the sidebar for administrators only. */
+export const adminGroup: NavGroup = {
+  title: 'Administration',
+  items: [
+    { to: '/admin', label: 'Admin overview', icon: ShieldCheck },
+    { to: '/admin/users', label: 'Users', icon: Users },
+    { to: '/admin/announcements', label: 'Announcements', icon: Megaphone },
+    { to: '/admin/activity', label: 'Activity log', icon: ScrollText },
+  ],
+};
+
+// Longest paths first so "/admin/users" wins over "/admin" when matching the page title.
+export const allNavItems = [...adminGroup.items, ...navGroups.flatMap((g) => g.items)].sort((a, b) => b.to.length - a.to.length);

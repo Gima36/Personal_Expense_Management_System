@@ -6,7 +6,7 @@ import Logo from '../components/Logo';
 import Avatar from '../components/Avatar';
 import Modal from '../components/Modal';
 import { useAuth } from '../context/AuthContext';
-import { allNavItems, navGroups } from './navigation';
+import { adminGroup, allNavItems, navGroups } from './navigation';
 import './Dashboard.css';
 
 const COLLAPSE_KEY = 'moneymate_sidebar_collapsed';
@@ -61,7 +61,7 @@ export default function DashboardLayout() {
         </div>
 
         <nav className="sidebar__nav">
-          {navGroups.map((group) => (
+          {(user.role === 'admin' ? [adminGroup, ...navGroups] : navGroups).map((group) => (
             <div className="sidebar__group" key={group.title}>
               <p className="sidebar__title">{group.title}</p>
               <ul>
@@ -69,6 +69,7 @@ export default function DashboardLayout() {
                   <li key={item.to}>
                     <NavLink
                       to={item.to}
+                      end={item.to === '/admin'}
                       className={({ isActive }) =>
                         `sidebar__link ${item.tone ? `sidebar__link--${item.tone}` : ''} ${isActive ? 'is-active' : ''}`
                       }

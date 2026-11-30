@@ -41,6 +41,9 @@ export const login = asyncHandler(async (req, res) => {
   if (!user || !(await user.comparePassword(password))) {
     throw new AppError('Incorrect email/phone or password.', 401);
   }
+  if (user.status === 'suspended') {
+    throw new AppError('Your account has been suspended. Please contact the administrator.', 403, { code: 'SUSPENDED' });
+  }
   user.lastLoginAt = new Date();
   await user.save({ validateModifiedOnly: true });
   authResponse(res, user);

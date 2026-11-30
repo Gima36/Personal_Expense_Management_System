@@ -10,6 +10,7 @@ export const NOTIFICATION_TYPES = [
   'goal_reached',
   'security',
   'weekly_summary',
+  'announcement',
 ];
 
 const notificationSchema = new mongoose.Schema(
