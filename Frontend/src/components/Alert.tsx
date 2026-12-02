@@ -15,14 +15,3 @@ export default function Alert({ tone, children }: Props) {
     </div>
   );
 }
-
-/** Shown only in development when the backend has no email/SMS provider configured. */
-export function DevCodeNotice({ code }: { code?: string }) {
-  if (!code) return null;
-  return (
-    <Alert tone="info">
-      <strong>Developer mode:</strong> email/SMS sending isn't set up on the server yet, so here is your code:{' '}
-      <code className="dev-code">{code}</code>
-    </Alert>
-  );
-}

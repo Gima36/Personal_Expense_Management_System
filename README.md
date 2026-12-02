@@ -49,10 +49,12 @@ Wrap the password in double quotes if it contains `#`, and remove `ADMIN_PASSWOR
 
 ### Email and SMS codes
 
-Without email/SMS settings, verification codes are shown on screen and printed in the backend console (development only). To send real codes, fill in `Backend/.env`:
+Verification codes are delivered only through a configured provider. Set one or both providers in `Backend/.env`, then restart the backend:
 
-- **Gmail:** `SMTP_USER` and `SMTP_PASS` (a Gmail App Password)
+- **Gmail:** `SMTP_USER` and `SMTP_PASS` (use a Gmail App Password, not your normal account password)
 - **SMS (Twilio):** `TWILIO_ACCOUNT_SID`, `TWILIO_AUTH_TOKEN`, `TWILIO_FROM_NUMBER`
+
+When the selected provider is not configured, the request returns an error instead of displaying or logging the verification code.
 
 ## Project layout
 

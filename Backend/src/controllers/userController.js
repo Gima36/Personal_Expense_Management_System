@@ -69,8 +69,8 @@ export const requestPasswordCode = asyncHandler(async (req, res) => {
   if (wait > 0) throw new AppError(`Please wait ${wait}s before requesting another code.`, 429);
 
   const code = await VerificationCode.issue(user._id, 'change_password', channel);
-  const { devCode } = await sendVerificationCode(user, channel, code, 'change_password');
-  res.json({ message: 'Verification code sent.', sentTo: maskDestination(user, channel), devCode });
+  await sendVerificationCode(user, channel, code, 'change_password');
+  res.json({ message: 'Verification code sent.', sentTo: maskDestination(user, channel) });
 });
 
 // PATCH /api/users/me/password   { currentPassword, code, newPassword }

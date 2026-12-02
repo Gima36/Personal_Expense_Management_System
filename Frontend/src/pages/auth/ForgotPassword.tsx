@@ -5,7 +5,7 @@ import AuthLayout from './AuthLayout';
 import TextInput from '../../components/form/TextInput';
 import PasswordInput, { StrengthMeter, isPasswordValid } from '../../components/form/PasswordInput';
 import CodeInput from '../../components/form/CodeInput';
-import Alert, { DevCodeNotice } from '../../components/Alert';
+import Alert from '../../components/Alert';
 import { api, ApiError, errorMessage, type CodeResponse } from '../../api/client';
 
 type Channel = 'email' | 'sms';
@@ -151,7 +151,6 @@ export default function ForgotPassword() {
       ) : (
         <form className="auth-form" onSubmit={resetPassword} noValidate>
           {error && <Alert tone="error">{error}</Alert>}
-          <DevCodeNotice code={sent?.devCode} />
 
           <div className="field-group">
             <label>Verification code</label>

@@ -3,7 +3,7 @@ import { useNavigate } from 'react-router-dom';
 import { KeyRound, Mail, MessageSquare, Bell, AlertTriangle, Trash2 } from 'lucide-react';
 import PasswordInput, { StrengthMeter, isPasswordValid } from '../../components/form/PasswordInput';
 import CodeInput from '../../components/form/CodeInput';
-import Alert, { DevCodeNotice } from '../../components/Alert';
+import Alert from '../../components/Alert';
 import Modal from '../../components/Modal';
 import { useAuth } from '../../context/AuthContext';
 import { api, ApiError, errorMessage, type CodeResponse, type User } from '../../api/client';
@@ -108,7 +108,6 @@ function ChangePassword() {
               Code sent by {sent.channel === 'sms' ? 'SMS' : 'email'} to <strong>{sent.sentTo}</strong>. It expires in 10
               minutes.
             </Alert>
-            <DevCodeNotice code={sent.devCode} />
 
             <div className="field-group">
               <label>Verification code</label>

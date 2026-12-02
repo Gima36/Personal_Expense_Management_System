@@ -23,8 +23,6 @@ export interface User {
 export interface CodeResponse {
   message: string;
   sentTo?: string;
-  /** Only present in development when email/SMS sending isn't configured on the server. */
-  devCode?: string;
 }
 
 export class ApiError extends Error {

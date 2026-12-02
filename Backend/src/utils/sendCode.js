@@ -50,19 +50,13 @@ async function sendSms(to, body) {
 
 /**
  * Sends a verification code by email or SMS.
- * If the provider isn't configured and we're in development, the code is printed to the
- * server console and returned as `devCode` so the flow can still be tested locally.
  */
 export async function sendVerificationCode(user, channel, code, purpose) {
   const purposeText = PURPOSE_TEXT[purpose];
   const configured = channel === 'email' ? emailConfigured() : smsConfigured();
 
   if (!configured) {
-    if (process.env.NODE_ENV === 'production') {
-      throw new Error(`${channel === 'email' ? 'Email' : 'SMS'} delivery is not configured on the server.`);
-    }
-    console.log(`\n📨 [DEV] ${channel.toUpperCase()} code for ${user.email}: ${code}  (to ${purposeText})\n`);
-    return { devCode: code };
+    throw new Error(`${channel === 'email' ? 'Email' : 'SMS'} delivery is not configured on the server.`);
   }
 
   if (channel === 'email') {

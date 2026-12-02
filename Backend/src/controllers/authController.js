@@ -68,8 +68,8 @@ export const forgotPassword = asyncHandler(async (req, res) => {
   if (wait > 0) throw new AppError(`Please wait ${wait}s before requesting another code.`, 429);
 
   const code = await VerificationCode.issue(user._id, 'reset_password', channel);
-  const { devCode } = await sendVerificationCode(user, channel, code, 'reset_password');
-  res.json({ ...generic, sentTo: maskDestination(user, channel), devCode });
+  await sendVerificationCode(user, channel, code, 'reset_password');
+  res.json({ ...generic, sentTo: maskDestination(user, channel) });
 });
 
 // POST /api/auth/reset-password   { identifier, code, newPassword }
